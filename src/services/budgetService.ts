@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabaseClient";
+import { database } from "../lib/supabaseClient";
 import type { MonthlyBudget } from "../types/budget";
 
 type MonthlyBudgetRow = {
@@ -31,7 +31,7 @@ export async function fetchMonthlyBudgets(
   userId: string,
   month: string,
 ): Promise<MonthlyBudget[]> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("monthly_budgets")
     .select("id, user_id, category_id, month, budgeted_cents, created_at")
     .eq("user_id", userId)
@@ -53,7 +53,7 @@ export async function upsertMonthlyBudget(
   month: string,
   budgetedCents: number,
 ): Promise<MonthlyBudget> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("monthly_budgets")
     .upsert(
       {
@@ -80,7 +80,7 @@ export async function fetchFreeSpendingLimit(
   userId: string,
   month: string,
 ): Promise<number> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("free_spending_limits")
     .select("id, user_id, month, limit_cents, created_at")
     .eq("user_id", userId)
@@ -103,7 +103,7 @@ export async function upsertFreeSpendingLimit(
   month: string,
   limitCents: number,
 ): Promise<number> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("free_spending_limits")
     .upsert(
       {

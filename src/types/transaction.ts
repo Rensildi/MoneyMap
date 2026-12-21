@@ -11,4 +11,5 @@ export type Transaction = {
   notes?: string;
   transactionDate: string;
   createdAt: string;
+  reviewed?: boolean;
 };

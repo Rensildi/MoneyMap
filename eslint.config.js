@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist','portable','dev-dist','reference']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -19,4 +19,5 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  { files: ['src/hooks/useAuth.tsx','src/hooks/useProfile.tsx'], rules: { 'react-refresh/only-export-components':'off' } },
 ])

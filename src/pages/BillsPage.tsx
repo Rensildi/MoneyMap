@@ -482,7 +482,7 @@ export function BillsPage() {
                 </div>
               )}
 
-              <BillForm
+              <BillForm key={editingBill?.id ?? "new"}
                 accounts={accounts}
                 categories={categories}
                 initialBill={editingBill}

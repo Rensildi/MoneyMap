@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ShieldCheck, TriangleAlert } from "lucide-react";
 import type { Category } from "../../types/category";
 // import { dollarsToCents, formatMoney } from "../../lib/formatMoney";
@@ -23,9 +23,7 @@ export function FreeSpendingSettings({
 }: FreeSpendingSettingsProps) {
   const [limitInput, setLimitInput] = useState(String(limitCents / 100));
 
-  useEffect(() => {
-    setLimitInput(String(limitCents / 100));
-  }, [limitCents]);
+
 
   const { money } = useMoney();
   const remainingCents = limitCents - usedCents;

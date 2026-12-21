@@ -362,7 +362,7 @@ export function GoalsPage() {
             </div>
 
             <div className="space-y-5">
-              <GoalForm
+              <GoalForm key={editingGoal?.id ?? "new"}
                 initialGoal={editingGoal}
                 onSubmitGoal={handleSubmitGoal}
                 onCancelEdit={() => setEditingGoal(null)}

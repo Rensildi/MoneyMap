@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabaseClient";
+import { database } from "../lib/supabaseClient";
 import type { Goal, GoalType } from "../types/goal";
 
 type GoalRow = {
@@ -25,7 +25,7 @@ function mapGoalRow(row: GoalRow): Goal {
 }
 
 export async function fetchGoals(userId: string): Promise<Goal[]> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("goals")
     .select(
       "id, user_id, name, type, target_cents, current_cents, target_date, created_at",
@@ -50,7 +50,7 @@ export async function createGoal(
     targetDate?: string;
   },
 ): Promise<Goal> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("goals")
     .insert({
       user_id: userId,
@@ -77,7 +77,7 @@ export async function updateGoalProgress(
   goalId: string,
   currentCents: number,
 ): Promise<Goal> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("goals")
     .update({
       current_cents: currentCents,
@@ -100,7 +100,7 @@ export async function deleteGoal(
   userId: string,
   goalId: string,
 ): Promise<void> {
-  const { error } = await supabase
+  const { error } = await database()
     .from("goals")
     .delete()
     .eq("id", goalId)
@@ -122,7 +122,7 @@ export async function updateGoal(
     targetDate?: string;
   },
 ): Promise<Goal> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("goals")
     .update({
       name: goal.name,

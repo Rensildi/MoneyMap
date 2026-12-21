@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Plus, Save } from "lucide-react";
 import type { Goal, GoalType } from "../../types/goal";
 import { dollarsToCents } from "../../lib/formatMoney";
@@ -25,23 +25,11 @@ export function GoalForm({
 }: GoalFormProps) {
   const isEditing = Boolean(initialGoal);
 
-  const [name, setName] = useState("");
-  const [type, setType] = useState<GoalType>("emergency_fund");
-  const [targetAmount, setTargetAmount] = useState("");
-  const [currentAmount, setCurrentAmount] = useState("");
-  const [targetDate, setTargetDate] = useState("");
-
-  useEffect(() => {
-    if (!initialGoal) {
-      return;
-    }
-
-    setName(initialGoal.name);
-    setType(initialGoal.type);
-    setTargetAmount(String(initialGoal.targetCents / 100));
-    setCurrentAmount(String(initialGoal.currentCents / 100));
-    setTargetDate(initialGoal.targetDate ?? "");
-  }, [initialGoal]);
+  const [name, setName] = useState(initialGoal?.name ?? "");
+  const [type, setType] = useState<GoalType>(initialGoal?.type ?? "emergency_fund");
+  const [targetAmount, setTargetAmount] = useState(initialGoal ? String(initialGoal.targetCents/100) : "");
+  const [currentAmount, setCurrentAmount] = useState(initialGoal ? String(initialGoal.currentCents/100) : "");
+  const [targetDate, setTargetDate] = useState(initialGoal?.targetDate ?? "");
 
   function resetForm() {
     setName("");

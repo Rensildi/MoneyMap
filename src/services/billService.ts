@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabaseClient";
+import { database } from "../lib/supabaseClient";
 import type { Bill, BillFrequency } from "../types/bill";
 
 type BillRow = {
@@ -38,7 +38,7 @@ function mapBillRow(row: BillRow): Bill {
 }
 
 export async function fetchBills(userId: string): Promise<Bill[]> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("bills")
     .select(
       "id, user_id, name, amount_cents, category_id, account_id, due_day, frequency, is_active, created_at",
@@ -65,7 +65,7 @@ export async function createBill(
     frequency: BillFrequency;
   },
 ): Promise<Bill> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("bills")
     .insert({
       user_id: userId,
@@ -93,7 +93,7 @@ export async function deleteBill(
   userId: string,
   billId: string,
 ): Promise<void> {
-  const { error } = await supabase
+  const { error } = await database()
     .from("bills")
     .delete()
     .eq("id", billId)
@@ -108,7 +108,7 @@ export async function fetchPaidBillIdsForMonth(
   userId: string,
   month: string,
 ): Promise<Set<string>> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("bill_payments")
     .select("id, user_id, bill_id, month, paid_at, created_at")
     .eq("user_id", userId)
@@ -132,7 +132,7 @@ export async function markBillPaid(
   billId: string,
   month: string,
 ): Promise<void> {
-  const { error } = await supabase.from("bill_payments").upsert(
+  const { error } = await database().from("bill_payments").upsert(
     {
       user_id: userId,
       bill_id: billId,
@@ -154,7 +154,7 @@ export async function markBillUnpaid(
   billId: string,
   month: string,
 ): Promise<void> {
-  const { error } = await supabase
+  const { error } = await database()
     .from("bill_payments")
     .delete()
     .eq("user_id", userId)
@@ -178,7 +178,7 @@ export async function updateBill(
     frequency: BillFrequency;
   },
 ): Promise<Bill> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("bills")
     .update({
       name: bill.name,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CheckCircle2, TriangleAlert } from "lucide-react";
 import type { Category } from "../../types/category";
 // import { dollarsToCents, formatMoney } from "../../lib/formatMoney";
@@ -23,9 +23,7 @@ export function BudgetCategoryRow({
     String(budgetedCents / 100),
   );
 
-  useEffect(() => {
-    setBudgetInput(String(budgetedCents / 100));
-  }, [budgetedCents]);
+
 
   const { money } = useMoney();
   const remainingCents = budgetedCents - spentCents;

@@ -72,7 +72,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
   }, [user]);
 
   useEffect(() => {
-    refreshProfile();
+    void Promise.resolve().then(refreshProfile);
   }, [refreshProfile]);
 
   useEffect(() => {

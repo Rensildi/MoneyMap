@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Plus, Save } from "lucide-react";
 import type { Account } from "../../types/account";
 import type { Bill, BillFrequency } from "../../types/bill";
@@ -32,35 +32,12 @@ export function BillForm({
     (category) => category.type === "expense",
   );
 
-  const [name, setName] = useState("");
-  const [amount, setAmount] = useState("");
-  const [dueDay, setDueDay] = useState("1");
-  const [frequency, setFrequency] = useState<BillFrequency>("monthly");
-  const [categoryId, setCategoryId] = useState("");
-  const [accountId, setAccountId] = useState("");
-
-  useEffect(() => {
-    if (!initialBill) {
-      return;
-    }
-
-    setName(initialBill.name);
-    setAmount(String(initialBill.amountCents / 100));
-    setDueDay(String(initialBill.dueDay));
-    setFrequency(initialBill.frequency);
-    setCategoryId(initialBill.categoryId ?? "");
-    setAccountId(initialBill.accountId ?? "");
-  }, [initialBill]);
-
-  useEffect(() => {
-    if (!initialBill && !categoryId && expenseCategories.length > 0) {
-      setCategoryId(expenseCategories[0].id);
-    }
-
-    if (!initialBill && !accountId && accounts.length > 0) {
-      setAccountId(accounts[0].id);
-    }
-  }, [accounts, expenseCategories, accountId, categoryId, initialBill]);
+  const [name, setName] = useState(initialBill?.name ?? "");
+  const [amount, setAmount] = useState(initialBill ? String(initialBill.amountCents/100) : "");
+  const [dueDay, setDueDay] = useState(String(initialBill?.dueDay ?? 1));
+  const [frequency, setFrequency] = useState<BillFrequency>(initialBill?.frequency ?? "monthly");
+  const [categoryId, setCategoryId] = useState(initialBill ? initialBill.categoryId ?? "" : expenseCategories[0]?.id ?? "");
+  const [accountId, setAccountId] = useState(initialBill ? initialBill.accountId ?? "" : accounts[0]?.id ?? "");
 
   function resetForm() {
     setName("");

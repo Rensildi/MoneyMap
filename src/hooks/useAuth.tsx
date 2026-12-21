@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Session, User } from "@supabase/supabase-js";
-import { supabase } from "../lib/supabaseClient";
+import { database } from "../lib/supabaseClient";
 
 type AuthContextValue = {
   session: Session | null;
@@ -31,7 +31,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   useEffect(() => {
     async function loadSession() {
-      const { data, error } = await supabase.auth.getSession();
+      const { data, error } = await database().auth.getSession();
 
       if (error) {
         console.error(error);
@@ -46,7 +46,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    } = database().auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
       setUser(nextSession?.user ?? null);
       setLoading(false);
@@ -58,7 +58,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, []);
 
   async function signUp(email: string, password: string, fullName: string) {
-    const { error } = await supabase.auth.signUp({
+    const { error } = await database().auth.signUp({
       email,
       password,
       options: {
@@ -75,7 +75,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }
 
   async function signIn(email: string, password: string) {
-    const { error } = await supabase.auth.signInWithPassword({
+    const { error } = await database().auth.signInWithPassword({
       email,
       password,
     });
@@ -86,7 +86,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }
 
   async function signOut() {
-    const { error } = await supabase.auth.signOut();
+    const { error } = await database().auth.signOut();
 
     if (error) {
       throw error;

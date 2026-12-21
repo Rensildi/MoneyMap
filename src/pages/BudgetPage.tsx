@@ -385,7 +385,7 @@ export function BudgetPage() {
           </div>
 
           <div className="mb-5">
-            <FreeSpendingSettings
+            <FreeSpendingSettings key={selectedMonth + freeSpendingLimitCents}
               limitCents={freeSpendingLimitCents}
               usedCents={freeSpendingUsedCents}
               categories={categories}
@@ -416,7 +416,7 @@ export function BudgetPage() {
               <div className="space-y-3">
                 {expenseCategories.map((category) => (
                   <BudgetCategoryRow
-                    key={category.id}
+                    key={selectedMonth + category.id + getBudgetedCents(category.id)}
                     category={category}
                     spentCents={spendingByCategory[category.id] ?? 0}
                     budgetedCents={getBudgetedCents(category.id)}

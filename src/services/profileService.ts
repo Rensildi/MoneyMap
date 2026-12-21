@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabaseClient";
+import { database } from "../lib/supabaseClient";
 import type {
   AppSettings,
   CurrencyCode,
@@ -35,7 +35,7 @@ export async function fetchProfileSettings(
   userId: string,
   fallbackEmail?: string,
 ): Promise<AppSettings> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("profiles")
     .select(
       "id, full_name, email, currency, default_free_spending_limit_cents, theme, bill_reminders_enabled, budget_warnings_enabled, goal_reminders_enabled, created_at",
@@ -48,7 +48,7 @@ export async function fetchProfileSettings(
   }
 
   if (!data) {
-    const { data: insertedProfile, error: insertError } = await supabase
+    const { data: insertedProfile, error: insertError } = await database()
       .from("profiles")
       .insert({
         id: userId,
@@ -80,7 +80,7 @@ export async function updateProfileSettings(
   userId: string,
   settings: AppSettings,
 ): Promise<AppSettings> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("profiles")
     .update({
       full_name: settings.fullName,

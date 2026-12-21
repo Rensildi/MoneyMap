@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabaseClient";
+import { database } from "../lib/supabaseClient";
 import type { Category, CategoryType } from "../types/category";
 
 type CategoryRow = {
@@ -10,7 +10,7 @@ type CategoryRow = {
   created_at: string;
 };
 
-const defaultCategories: {
+export const defaultCategories: {
   name: string;
   type: CategoryType;
   countsTowardFreeSpending: boolean;
@@ -153,7 +153,7 @@ function mapCategoryRow(row: CategoryRow): Category {
 }
 
 export async function fetchCategories(userId: string): Promise<Category[]> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("categories")
     .select(
       "id, user_id, name, type, counts_toward_free_spending, created_at",
@@ -195,7 +195,7 @@ export async function seedDefaultCategoriesIfNeeded(
     counts_toward_free_spending: category.countsTowardFreeSpending,
   }));
 
-  const { error } = await supabase.from("categories").insert(rowsToInsert);
+  const { error } = await database().from("categories").insert(rowsToInsert);
 
   if (error) {
     throw error;
@@ -209,7 +209,7 @@ export async function updateCategoryFreeSpendingStatus(
   categoryId: string,
   countsTowardFreeSpending: boolean,
 ): Promise<Category> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("categories")
     .update({
       counts_toward_free_spending: countsTowardFreeSpending,

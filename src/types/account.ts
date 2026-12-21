@@ -11,4 +11,6 @@ export type Account = {
   name: string;
   type: AccountType;
   balanceCents: number;
+  creditLimitCents?: number;
+  monthlyLimitCents?: number;
 };
